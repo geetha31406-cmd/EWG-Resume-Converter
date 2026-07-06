@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>EWG Resume Converter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar__brand">
+    <img src="assets/ewg-logo.png" alt="EWG" class="topbar__logo" />
+    <div class="topbar__title">
+      <span class="topbar__eyebrow">EWG Consulting Services</span>
+      <span class="topbar__name">Resume Converter</span>
+    </div>
+  </div>
+  <div class="topbar__tag">Internal HR Tool &middot; runs entirely in your browser</div>
+</header>
+
+<main>
+
+  <!-- ===================== STAGE 1: UPLOAD ===================== -->
+  <section class="stage" id="stage-upload">
+    <div class="stage__intro">
+      <h1>Turn any candidate resume into an EWG-formatted resume.</h1>
+      <p>Drop in a resume. We strip personal contact details, tighten long descriptions down to EWG-length bullets, and lay everything out in the official EWG template &mdash; ready to edit and export as a real, editable Word document.</p>
+    </div>
+
+    <div class="pipeline" aria-hidden="true">
+      <div class="pipeline__track"></div>
+      <div class="pipeline__step is-active" data-step="upload">
+        <span class="pipeline__dot"></span>
+        <span class="pipeline__label">Upload</span>
+      </div>
+      <div class="pipeline__step" data-step="scrub">
+        <span class="pipeline__dot"></span>
+        <span class="pipeline__label">Scrub contact info</span>
+      </div>
+      <div class="pipeline__step" data-step="condense">
+        <span class="pipeline__dot"></span>
+        <span class="pipeline__label">Condense</span>
+      </div>
+      <div class="pipeline__step" data-step="format">
+        <span class="pipeline__dot"></span>
+        <span class="pipeline__label">Apply EWG format</span>
+      </div>
+      <div class="pipeline__step" data-step="download">
+        <span class="pipeline__dot"></span>
+        <span class="pipeline__label">Review &amp; download</span>
+      </div>
+    </div>
+
+    <div class="uploader" id="dropzone">
+      <input type="file" id="fileInput" accept=".pdf,.docx,.txt" hidden />
+      <svg class="uploader__icon" viewBox="0 0 48 48" fill="none"><path d="M24 6v24m0-24 9 9m-9-9-9 9" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 32v6a4 4 0 0 0 4 4h24a4 4 0 0 0 4-4v-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <p class="uploader__title">Drag a resume here, or <button class="link-btn" id="browseBtn">browse a file</button></p>
+      <p class="uploader__hint">PDF, DOCX, or TXT &middot; nothing leaves your browser unless you turn on AI condensing</p>
+      <div class="uploader__status" id="uploaderStatus"></div>
+    </div>
+
+    <details class="ai-toggle">
+      <summary>Optional: use AI to write tighter summaries (Claude API key)</summary>
+      <div class="ai-toggle__body">
+        <p>By default, condensing uses local rules (sentence trimming, bullet scoring) and never leaves this page. If you'd like Claude to rewrite the summary and bullets in EWG's voice, paste an Anthropic API key below. The key is kept only in this browser tab's memory &mdash; it is never stored or sent anywhere except directly to <code>api.anthropic.com</code>.</p>
+        <input type="password" id="apiKeyInput" placeholder="sk-ant-..." autocomplete="off" />
+        <label class="checkbox-row">
+          <input type="checkbox" id="useAiCheckbox" />
+          Use AI condensing for this conversion
+        </label>
+      </div>
+    </details>
+  </section>
+
+  <!-- ===================== STAGE 2: REVIEW / EDIT ===================== -->
+  <section class="stage" id="stage-review" hidden>
+
+    <div class="review-header">
+      <div>
+        <h2>Review the EWG version</h2>
+        <p>Click any text below to edit it directly. Everything here is what will be exported to the Word document.</p>
+      </div>
+      <div class="review-actions">
+        <button class="btn btn--ghost" id="startOverBtn">Start over</button>
+        <button class="btn btn--primary" id="downloadBtn">Download EWG .docx</button>
+      </div>
+    </div>
+
+    <div class="removed-panel" id="removedPanel" hidden>
+      <span class="removed-panel__title">Removed before formatting</span>
+      <div class="removed-panel__chips" id="removedChips"></div>
+    </div>
+
+    <div class="page-shell">
+      <div class="page" id="preview">
+        <!-- populated by app.js -->
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="sitefoot">
+  <span>Built for EWG HR &middot; template-accurate export &middot; deployable free on GitHub Pages</span>
+</footer>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mammoth@1.7.2/mammoth.browser.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.js"></script>
+<script src="js/contact-scrub.js"></script>
+<script src="js/resume-parser.js"></script>
+<script src="js/condense.js"></script>
+<script src="js/docx-export.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
